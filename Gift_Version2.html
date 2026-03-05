@@ -19,48 +19,41 @@
       z-index: -1;
       transition: background 1s;
     }
-    #mail-container {
-      position: absolute;
-      top: 48%; left: 50%;
-      transform: translate(-50%, -66%);
-      width: 80vw;
-      max-width: 640px;
-      text-align: center;
-      z-index: 2;
-    }
-    #mail-text {
-      font-size: 1.6em;
-      padding: 18px 14px;
-      border-radius: 12px;
-      border: 1px solid #eee;
-      background: rgba(255,255,255,0.67);
-      font-weight: 500;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      margin-bottom: 36px;
-      line-height: 1.35em;
-      color: #8e2231;
-    }
-    #func-box {
-      position: absolute;
+
+    /* Button group container - centered */
+    #button-group {
+      position: fixed;
       left: 50%;
-      bottom: 12%;
-      transform: translateX(-50%);
-      width: 300px;
-      text-align: center;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
       z-index: 2;
     }
-    #chuc-mung-btn {
-      font-size: 1.14em;
-      padding: 14px 24px;
-      border-radius: 8px;
-      border: none;
-      background: #ffe066;
-      color: #a71d31;
-      cursor: pointer;
+
+    .action-btn {
+      width: 250px;
+      height: 125px;
+      font-size: 1.35em;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      padding: 8px 12px;
+      border: 1px solid #f7c8de;
+      color: #5f319e;
       font-weight: bold;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      margin: 10px auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
     }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
     /* Popup Chào mừng */
     #welcome-popup {
       position: fixed;
@@ -95,7 +88,8 @@
       cursor: pointer;
       box-shadow: 0 2px 10px rgba(0,0,0,.05);
     }
-    /* Music Modal Styles (adapt from index (1).html) */
+
+    /* Modal Styles */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -122,6 +116,8 @@
         0 4px 12px rgba(2, 4, 5, 0.12);
       text-align: center;
       position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
     }
     .modal-title {
       font-size: 20px;
@@ -139,6 +135,7 @@
       cursor: pointer;
       color: #6b7280;
     }
+
     .music-player {
       display: flex;
       flex-direction: column;
@@ -259,10 +256,22 @@
       font-weight: 600;
       color: #55a7dd;
     }
-    @media (max-width: 640px) {
-      #mail-text {font-size:1.18em;}
-      .music-main-cover {width:68vw;height:68vw;}
+
+    /* Letter Modal Content */
+    #letter-modal-content {
+      text-align: left;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
     }
+
+    /* Video Modal Content */
+    #gift-video {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
     #btn-music {
       position:fixed;top:18px;left:18px;z-index:15;
       font-size:1.08em;
@@ -274,6 +283,37 @@
       font-weight:bold;
       box-shadow:0 2px 7px rgba(0,0,0,.05);
       cursor:pointer;
+      transition: all 0.3s ease;
+    }
+
+    #btn-music:hover {
+      background: #ffffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+
+    .falling {
+      position: fixed;
+      top: -20px;
+      font-size: 27px;
+      color: white;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .music-main-cover {width:68vw;height:68vw;}
+      .action-btn {
+        width: 80px;
+        height: 45px;
+        font-size: 0.95em;
+      }
     }
   </style>
 </head>
@@ -282,17 +322,12 @@
 
   <!-- Nút mở nhạc nền -->
   <button id="btn-music">🎵 Nhạc nền</button>
-  
-  <div id="mail-container">
-    <div id="mail-text">
-      <!-- Nội dung thư sẽ được cập nhật bằng JavaScript với tên người dùng -->
-      Ngày này đã đến, Chúc <span id="user-name">bạn</span> 8/3 xinh đẹp, hạnh phúc và luôn tự tin theo đuổi điều mình thích, giống như món quà dưới đây, luôn tỏa sáng, vươn tới ánh sáng của hy vong và ước mơ. Không chỉ vậy mà <span id="user-name-2">bạn</span> cũng sẽ trở thành món quà giá trị nhất với ai đó sau này. Chúc <span id="user-name-3">bạn</span> có một ngày 8/3 tuyệt vời!<br>
-      Hưng gửi tặng món quà nhỏ này đến <span id="user-name-4">bạn</span> ❤
-    </div>
-  </div>
-  
-  <div id="func-box">
-    <button id="chuc-mung-btn">🎉 Quà!</button>
+
+  <!-- Button Group -->
+  <div id="button-group">
+    <button class="action-btn" onclick="openLetterModal()">📬 Thư</button>
+    <button class="action-btn" onclick="openVideoModal()">🎬 Video</button>
+    <button class="action-btn" onclick="openGiftModal()">🎉 Quà</button>
   </div>
 
   <!-- Popup Chào mừng -->
@@ -313,7 +348,32 @@
       <div class="music-player" id="music-player"></div>
     </div>
   </div>
-  
+
+  <!-- Modal Thư -->
+  <div class="modal-overlay" id="letter-overlay">
+    <div class="modal" id="letter-modal">
+      <button class="modal-close" id="letter-close" aria-label="Đóng">
+        &times;
+      </button>
+      <div class="modal-title">💌 Thư gửi <span id="letter-user-name-5">bạn</span></div>
+      <div id="letter-modal-content">
+        <p>Ngày này đã đến, Chúc <span id="letter-user-name">bạn</span> 8/3 xinh đẹp, hạnh phúc và luôn tự tin theo đuổi điều mình thích, giống như món quà dưới đây, luôn tỏa sáng, vươn tới ánh sáng của hy vong và ước mơ. Không chỉ vậy mà <span id="letter-user-name-2">bạn</span> cũng sẽ trở thành món quà giá trị nhất với ai đó sau này. Chúc <span id="letter-user-name-3">bạn</span> có một ngày 8/3 tuyệt vời!</p>
+        <p>Mình gửi tặng món quà nhỏ này đến <span id="letter-user-name-4">bạn</span> ❤</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Video -->
+  <div class="modal-overlay" id="video-overlay">
+    <div class="modal" id="video-modal">
+      <button class="modal-close" id="video-close">&times;</button>
+      <div class="modal-title">🎬 Video </div>
+      <video id="gift-video" controls>
+        <source src="YOUR_VIDEO_LINK.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
   <!-- Audio elements -->
   <audio id="background-music-audio" style="display:none"></audio>
 
@@ -328,74 +388,55 @@
 
     // ===== CẬP NHẬT NỘI DUNG VỚI TÊN NGƯỜI DÙNG =====
     function updateContentWithName() {
-      // Cập nhật tên trong popup chào mừng
       document.getElementById('welcome-name').textContent = userName;
-      
-      // Cập nhật tên trong nội dung thư (4 chỗ)
-      document.getElementById('user-name').textContent = userName;
-      document.getElementById('user-name-2').textContent = userName;
-      document.getElementById('user-name-3').textContent = userName;
-      document.getElementById('user-name-4').textContent = userName;
-      
-      // Cập nhật nút chúc mừng
-      document.getElementById('chuc-mung-btn').onclick = () => {
-        alert(`Chúc mừng ${userName}!`);
-      };
-      
-      // Gán lại event listener cho nút close-welcome
-      document.getElementById('close-welcome').onclick = function() {
-        document.getElementById('welcome-popup').style.display = 'none';
-        // Tự động phát nhạc khi nhấn đồng ý
-        if (backgroundAudio && backgroundAudio.paused) {
-          backgroundAudio.play().catch(() => {
-            console.log('Không thể phát nhạc');
-          });
-          isPlaying = true;
-        }
-      };
+      document.getElementById('letter-user-name').textContent = userName;
+      document.getElementById('letter-user-name-2').textContent = userName;
+      document.getElementById('letter-user-name-3').textContent = userName;
+      document.getElementById('letter-user-name-4').textContent = userName;
+      document.getElementById('letter-user-name-5').textContent = userName;
     }
 
-    // Nền chuyển màu nhiều sắc độ (hồng, đỏ, vàng, cam, light red)
+    // Nền chuyển màu
     const colors = [
-      'rgba(255, 192, 203, 0.7)', // hồng
-      'rgba(255, 0, 0, 0.7)',     // đỏ
-      'rgba(255, 255, 0, 0.7)',   // vàng
-      'rgba(255, 165, 0, 0.7)',   // cam
-      'rgba(255, 102, 102, 0.7)'  // light red
+      'rgb(255,2,119)',
+      'rgb(255,12,187)',
+      'rgb(255,59,255)',
+      'rgb(233,98,255)',
+      'rgb(255,1,142)'
     ];
     let colorIdx = 0;
     function changeBackground() {
       document.getElementById('background').style.background = colors[colorIdx];
       colorIdx = (colorIdx+1) % colors.length;
     }
-    setInterval(changeBackground, 2000);
+    setInterval(changeBackground, 5000);
     changeBackground();
 
-    // Music tracks - bạn sửa src sang link mp3 phù hợp (có thể là github, drive (direct link), vercel, dropbox...)
+    // Music tracks
     const musicTracks = [
       {
         id: 0,
         title: "Đâu ai dám hứa",
         cover: "https://raw.githubusercontent.com/quang2205207-del/new-/refs/heads/main/thobaymau.jpg",
-        src: "https://github.com/hungthpv1-hue/nh-c/raw/refs/heads/main/%C4%90%C3%82U%20AI%20D%C3%81M%20H%E1%BB%A8A%20-%20KARAOKE%20BEAT%20CHU%E1%BA%A8N%20I%20CZEE%20(TH%E1%BB%8E%20B%E1%BA%A2Y%20M%C3%80U)%20-%20CZEE%20Official.mp3"
+        src: "https://github.com/hungthpv1-hue/Anh/raw/refs/heads/main/%C4%90%C3%A2u%20ai%20d%C3%A1m%20h%E1%BB%A9a.mp3"
       },
       {
         id: 1,
-        title: "Đại diện cho trái tim",
-        cover: "https://raw.githubusercontent.com/quang2205207-del/new-/refs/heads/main/meowmeeo.jpg",
-        src: "https://raw.githubusercontent.com/quang2205207-del/new-/main/daidienchotraitim.mp3"
+        title: "Mặt mộc",
+        cover: "https://raw.githubusercontent.com/hungthpv1-hue/Anh/main/m%E1%BA%B6t%20m%E1%BB%99c.jpg",
+        src: "https://github.com/hungthpv1-hue/New/raw/refs/heads/main/M%E1%BA%B6T%20M%E1%BB%98C.mp3"
       },
       {
         id: 2,
-        title: "I love you 3000",
-        cover: "https://raw.githubusercontent.com/quang2205207-del/new-/refs/heads/main/loveyou.jpg",
-        src: "https://raw.githubusercontent.com/quang2205207-del/new-/main/iloveyou3000.mp3"
+        title: "Pretty",
+        cover: "https://raw.githubusercontent.com/hungthpv1-hue/Anh/main/pretty.jpg",
+        src: "https://github.com/hungthpv1-hue/New/raw/refs/heads/main/prentty.mp3"
       },
       {
         id: 3,
-        title: "Ôi mất rìu",
-        cover: "https://raw.githubusercontent.com/quang2205207-del/new-/refs/heads/main/hehe.jpg",
-        src: "https://raw.githubusercontent.com/quang2205207-del/new-/main/oimatriu.mp3"
+        title: "A Thousand Years",
+        cover: "https://raw.githubusercontent.com/hungthpv1-hue/Anh/main/A%20Thousand%20Years.png",
+        src: "https://github.com/hungthpv1-hue/New/raw/refs/heads/main/A%20Thousand%20Years.mp3"
       }
     ];
 
@@ -403,7 +444,6 @@
     let backgroundAudio = null;
     let isPlaying = false;
 
-    // music player icons
     const playIconSvg = `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 6L18 12L8 18V6Z" fill="white" stroke="white" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
     const pauseIconSvg = `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="7" y="6" width="3.5" height="12" rx="1.4" fill="white"/><rect x="13.5" y="6" width="3.5" height="12" rx="1.4" fill="white"/></svg>`;
 
@@ -417,7 +457,6 @@
       }
     }
 
-    // Auto next track khi bài hát kết thúc
     function setupAutoNext() {
       if (backgroundAudio) {
         backgroundAudio.addEventListener('ended', () => {
@@ -432,25 +471,81 @@
       }
     }
 
-    // modal nhạc
-    const overlay = document.getElementById("modal-overlay");
-    const modal = document.getElementById("modal");
-    const modalClose = document.getElementById("modal-close");
+    // ===== LETTER MODAL =====
+    const letterOverlay = document.getElementById('letter-overlay');
+    const letterClose = document.getElementById('letter-close');
+
+    function openLetterModal() {
+      letterOverlay.classList.add('active');
+    }
+
+    letterClose.addEventListener('click', () => {
+      letterOverlay.classList.remove('active');
+    });
+
+    letterOverlay.addEventListener('click', (event) => {
+      if (event.target === letterOverlay) {
+        letterOverlay.classList.remove('active');
+      }
+    });
+
+    // ===== VIDEO MODAL =====
+    const videoOverlay = document.getElementById('video-overlay');
+    const videoClose = document.getElementById('video-close');
+    const giftVideo = document.getElementById('gift-video');
+
+    function openVideoModal() {
+      videoOverlay.classList.add('active');
+      if (backgroundAudio && !backgroundAudio.paused) {
+        backgroundAudio.pause();
+      }
+      setTimeout(() => {
+        giftVideo.play();
+      }, 500);
+    }
+
+    videoClose.addEventListener('click', () => {
+      videoOverlay.classList.remove('active');
+      giftVideo.pause();
+      giftVideo.currentTime = 0;
+      if (backgroundAudio && isPlaying) {
+        backgroundAudio.play();
+      }
+    });
+
+    videoOverlay.addEventListener('click', (event) => {
+      if (event.target === videoOverlay) {
+        videoOverlay.classList.remove('active');
+        giftVideo.pause();
+        giftVideo.currentTime = 0;
+        if (backgroundAudio && isPlaying) {
+          backgroundAudio.play();
+        }
+      }
+    });
+
+    // ===== GIFT MODAL - CHUYỂN ĐI THAY VÌ HIỂN THỊ ALERT =====
+    function openGiftModal() {
+      window.location.href = 'https://hungthpv1-hue.github.io/Anh/flowerCode.html';
+    }
+
+    // ===== MUSIC MODAL =====
+    const overlay = document.getElementById('modal-overlay');
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modal-close');
     
-    // mở modal nhạc
-    document.getElementById("btn-music").addEventListener("click", openMusicModal);
-    modalClose.addEventListener("click", closeModal);
-    overlay.addEventListener("click", (event) => {
+    document.getElementById('btn-music').addEventListener('click', openMusicModal);
+    modalClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (event) => {
       if (event.target === overlay) closeModal();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && overlay.classList.contains("active")) closeModal();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('active')) closeModal();
     });
 
     function openMusicModal() {
-      overlay.classList.add("active");
+      overlay.classList.add('active');
       renderMusicPlayer();
-      // Tự động phát nhạc khi mở modal
       if (backgroundAudio && backgroundAudio.paused) {
         backgroundAudio.play().catch(() => {
           console.log('Không thể phát nhạc');
@@ -460,13 +555,11 @@
     }
 
     function closeModal() {
-      overlay.classList.remove("active");
-      // Nhạc vẫn chạy background khi đóng modal
+      overlay.classList.remove('active');
     }
 
     function renderMusicPlayer() {
-      // Music Player Template
-      const playerEl = document.getElementById("music-player");
+      const playerEl = document.getElementById('music-player');
       playerEl.innerHTML = `
         <div class="music-main">
           <img id="music-main-cover" class="music-main-cover" src="" alt="Current song" />
@@ -485,16 +578,15 @@
         <div class="music-list" id="music-list"></div>
       `;
       
-      // DOM elements
-      const coverEl = document.getElementById("music-main-cover");
-      const titleEl = document.getElementById("music-main-title");
-      const rangeEl = document.getElementById("music-main-range");
-      const prevBtn = document.getElementById("music-prev-btn");
-      const playBtn = document.getElementById("music-play-btn");
-      const nextBtn = document.getElementById("music-next-btn");
-      const listEl = document.getElementById("music-list");
-      const currentTimeEl = document.getElementById("music-current-time");
-      const durationEl = document.getElementById("music-duration");
+      const coverEl = document.getElementById('music-main-cover');
+      const titleEl = document.getElementById('music-main-title');
+      const rangeEl = document.getElementById('music-main-range');
+      const prevBtn = document.getElementById('music-prev-btn');
+      const playBtn = document.getElementById('music-play-btn');
+      const nextBtn = document.getElementById('music-next-btn');
+      const listEl = document.getElementById('music-list');
+      const currentTimeEl = document.getElementById('music-current-time');
+      const durationEl = document.getElementById('music-duration');
 
       function renderMain() {
         const track = musicTracks[currentTrackIndex];
@@ -508,16 +600,16 @@
         } else {
           playBtn.innerHTML = playIconSvg;
         }
-        currentTimeEl.textContent = "0:00";
-        durationEl.textContent = "0:00";
+        currentTimeEl.textContent = '0:00';
+        durationEl.textContent = '0:00';
       }
 
       function renderList() {
-        listEl.innerHTML = "";
+        listEl.innerHTML = '';
         musicTracks.forEach((track, index) => {
           if (index === currentTrackIndex) return;
-          const item = document.createElement("div");
-          item.className = "music-item";
+          const item = document.createElement('div');
+          item.className = 'music-item';
           item.dataset.index = index.toString();
           item.innerHTML = `
             <img src="${track.cover}" alt="${track.title}" class="music-item-cover" />
@@ -538,33 +630,28 @@
         }
       }
 
-      // time update -> range
       backgroundAudio.onloadedmetadata = function() {
         rangeEl.value = 0;
         durationEl.textContent = format(backgroundAudio.duration);
       };
       
-      backgroundAudio.addEventListener("timeupdate", () => {
+      backgroundAudio.addEventListener('timeupdate', () => {
         if (!backgroundAudio.duration) return;
         const percent = (backgroundAudio.currentTime / backgroundAudio.duration) * 100;
         rangeEl.value = percent;
-
         currentTimeEl.textContent = format(backgroundAudio.currentTime);
         durationEl.textContent = format(backgroundAudio.duration);
-
         rangeEl.style.background = `linear-gradient(to right, #3b82f6 ${percent}%, #91b5df ${percent}%)`;
       });
 
-      // range input -> seek
-      rangeEl.addEventListener("input", () => {
+      rangeEl.addEventListener('input', () => {
         if (!backgroundAudio.duration) return;
         const percent = Number(rangeEl.value) / 100;
         backgroundAudio.currentTime = backgroundAudio.duration * percent;
         rangeEl.style.background = `linear-gradient(to right, #3b82f6 ${percent}%, #91b5df ${percent}%)`;
       });
 
-      // nút play / pause
-      playBtn.addEventListener("click", () => {
+      playBtn.addEventListener('click', () => {
         if (backgroundAudio.paused) {
           backgroundAudio.play();
           isPlaying = true;
@@ -576,19 +663,17 @@
         }
       });
 
-      // prev / next
-      prevBtn.addEventListener("click", () => {
+      prevBtn.addEventListener('click', () => {
         loadTrack(currentTrackIndex - 1, isPlaying);
       });
-      nextBtn.addEventListener("click", () => {
+      nextBtn.addEventListener('click', () => {
         loadTrack(currentTrackIndex + 1, isPlaying);
       });
 
-      // click vào list để chọn bài
-      listEl.addEventListener("click", (event) => {
+      listEl.addEventListener('click', (event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
-        const item = target.closest(".music-item");
+        const item = target.closest('.music-item');
         if (!item) return;
         const index = Number(item.dataset.index);
         if (Number.isNaN(index)) return;
@@ -598,20 +683,16 @@
       function format(sec) {
         if (!sec) return '0:00';
         const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60)
-          .toString()
-          .padStart(2, "0");
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
         return `${m}:${s}`;
       }
       
-      // initial render
       loadTrack(currentTrackIndex, false);
     }
 
-    // Tự động ẩn popup sau 6 giây nếu người dùng chưa bấm
+    // Tự động ẩn popup sau 6 giây
     setTimeout(() => {
       document.getElementById('welcome-popup').style.display = 'none';
-      // Tự động phát nhạc khi popup tự động đóng
       if (backgroundAudio && backgroundAudio.paused) {
         backgroundAudio.play().catch(() => {
           console.log('Không thể phát nhạc');
@@ -620,14 +701,33 @@
       }
     }, 6000);
 
+    // ===== Falling hearts & flowers =====
+    function createFalling() {
+      const el = document.createElement('div');
+      el.className = 'falling';
+      el.innerHTML = Math.random() > 0.5 ? '❤' : '❀';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 8000);
+    }
+    setInterval(createFalling, 400);
+
     // Initialize on page load
     window.addEventListener('load', () => {
       initBackgroundMusic();
       setupAutoNext();
-      // Cập nhật nội dung với tên người dùng
       updateContentWithName();
+      document.getElementById('close-welcome').onclick = function() {
+        document.getElementById('welcome-popup').style.display = 'none';
+        if (backgroundAudio && backgroundAudio.paused) {
+          backgroundAudio.play().catch(() => {
+            console.log('Không thể phát nhạc');
+          });
+          isPlaying = true;
+        }
+      };
     });
-
   </script>
 </body>
 </html>
